@@ -1,0 +1,51 @@
+exchange:
+  api_key: "YOUR_BINGX_API_KEY"
+  secret: "YOUR_BINGX_SECRET"
+  password: ""  # если биржа потребует passphrase
+  sandbox: false
+  default_type: "swap" # spot | swap
+  position_mode: "hedge" # oneway | hedge
+  request_timeout_sec: 20
+  # Дополнительные параметры для условных ордеров по типам (если нужны на вашем аккаунте BingX)
+  conditional_order_params:
+    stop_loss: {}
+    take_profit: {}
+    trailing_stop: {}
+  # Если ваш аккаунт требует обязательные поля для условных ордеров — перечислите ключи здесь.
+  # Бот провалидирует их наличие в каждом включенном типе защиты.
+  conditional_order_required_params: []
+
+strategy:
+  symbols:
+    - "BTC/USDT:USDT"
+    - "ETH/USDT:USDT"
+  timeframe: "5m"
+  ema_fast: 20
+  ema_slow: 50
+  order_size_usdt: 50
+  poll_interval_sec: 10
+  dry_run: true
+  use_websocket: true
+  websocket_reconnect_sec: 5
+  ws_client_ping_sec: 15
+  ws_recv_timeout_sec: 40
+  ws_fallback_to_polling: true
+  ws_min_stable_sec: 90
+  fetch_retries: 3
+  fetch_retry_delay_sec: 1.5
+  auto_adjust_to_min_amount: true
+  lot_increase_after_loss_enabled: true
+  lot_increase_step: 1.0
+  lot_increase_max_multiplier: 3.0
+  exchange_order_disabled_cooldown_sec: 300
+
+risk:
+  stop_loss:
+    enabled: true
+    percent: 1.0
+  take_profit:
+    enabled: true
+    percent: 2.0
+  trailing_stop:
+    enabled: true
+    percent: 0.2  # 0.2% trailing distance

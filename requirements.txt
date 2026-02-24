@@ -1,0 +1,4 @@
+ccxt>=4.4.56
+pandas>=2.2.2
+PyYAML>=6.0.2
+websockets>=12.0
